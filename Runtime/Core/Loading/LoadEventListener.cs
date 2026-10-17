@@ -10,7 +10,7 @@ namespace Conkist.GDK
     /// </summary>
     public abstract class LoadEventListener : MonoBehaviour
     {
-        protected LoadType loadType = LoadType.Scene;
+        protected LoadType loadType = LoadType.Hidden;
 
         protected virtual void OnEnable()
         {
