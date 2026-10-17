@@ -1,4 +1,5 @@
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 using Conkist.GDK.Loading;
 
 namespace Conkist.GDK
@@ -9,6 +10,8 @@ namespace Conkist.GDK
     /// </summary>
     public abstract class LoadEventListener : MonoBehaviour
     {
+        protected LoadType loadType = LoadType.Scene;
+
         protected virtual void OnEnable()
         {
             // Subscribe to loading events in derived classes
@@ -49,6 +52,22 @@ namespace Conkist.GDK
         public virtual void LoadFailed(string error = null)
         {
             // Override in derived classes
+        }
+
+        /// <summary>
+        /// Called when a load starts for a given address.
+        /// </summary>
+        protected virtual UniTask OnLoadStarted(string address)
+        {
+            return UniTask.CompletedTask;
+        }
+
+        /// <summary>
+        /// Called when fade out/loading completion animation triggers.
+        /// </summary>
+        protected virtual UniTask OnFadeOut(string address)
+        {
+            return UniTask.CompletedTask;
         }
     }
 }
