@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 
@@ -29,7 +30,7 @@ namespace Conkist.GDK
         private bool _isPaused = false;
         private AudioSource _localFallbackSource;
         private readonly Dictionary<int, AudioClip> _loadedClips = new Dictionary<int, AudioClip>();
-        private readonly HashSet<AudioClip> _addressablesLoadedClips = new HashSet<AudioClip>();
+        private readonly Dictionary<int, AsyncOperationHandle<AudioClip>> _loadedClipHandles = new Dictionary<int, AsyncOperationHandle<AudioClip>>();
         private bool _isLoading = false;
 
         public int CurrentIndex => _currentIndex;
@@ -227,9 +228,10 @@ namespace Conkist.GDK
 
                 try
                 {
-                    clip = await Addressables.LoadAssetAsync<AudioClip>(assetRef).ToUniTask();
+                    var handle = Addressables.LoadAssetAsync<AudioClip>(assetRef);
+                    clip = await handle.ToUniTask();
                     _loadedClips[index] = clip;
-                    if (clip != null) _addressablesLoadedClips.Add(clip);
+                    if (clip != null) _loadedClipHandles[index] = handle;
                 }
                 catch (System.Exception ex)
                 {
@@ -320,15 +322,15 @@ namespace Conkist.GDK
 
         private void OnDestroy()
         {
-            foreach (var clip in _addressablesLoadedClips)
+            foreach (var handle in _loadedClipHandles.Values)
             {
-                if (clip != null)
+                if (handle.IsValid())
                 {
-                    Addressables.Release(clip);
+                    Addressables.Release(handle);
                 }
             }
             _loadedClips.Clear();
-            _addressablesLoadedClips.Clear();
+            _loadedClipHandles.Clear();
         }
     }
 }
