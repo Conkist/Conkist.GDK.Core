@@ -1,6 +1,6 @@
 {
   "name": "me.conkist.gdk.core",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "displayName": "Conkist GDK Core",
   "description": "Package that contains a set of editor scripts to optimize game development",
   "unity": "6000.3",
@@ -52,6 +52,10 @@
   ],
   "type": "tool",
   "dependencies": {
-    "com.unity.addressables": "2.9.1"
+    "com.unity.addressables": "2.9.1",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.ugui": "2.0.0",
+    "com.cysharp.unitask": "2.5.10",
+    "jp.hadashikick.vcontainer": "1.19.0"
   }
 }
