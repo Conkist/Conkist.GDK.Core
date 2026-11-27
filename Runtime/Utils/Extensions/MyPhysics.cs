@@ -15,6 +15,7 @@ namespace Conkist.GDK.Utils
 			return source;
 		}
 
+#if CONKIST_PHYSICS2D
 		/// <summary>
 		/// Sets the state of constraints for the source Rigidbody2D.
 		/// </summary>
@@ -25,5 +26,6 @@ namespace Conkist.GDK.Utils
 			source.constraints = source.constraints.BitwiseToggle(constraints, state);
 			return source;
 		}
+#endif
 	}
 }

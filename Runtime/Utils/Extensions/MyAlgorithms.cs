@@ -144,6 +144,7 @@ namespace Conkist.GDK.Utils
 			else return source & ~bitMask;
 		}
 
+#if CONKIST_PHYSICS2D
 		/// <summary>
 		/// Sets the state of the source enum, chosen by the 1-bits in the specified
 		/// bit mask.
@@ -156,5 +157,6 @@ namespace Conkist.GDK.Utils
 			if (state) return source | bitMask;
 			else return source & ~bitMask;
 		}
+#endif
 	}
 }
