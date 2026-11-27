@@ -36,9 +36,11 @@ namespace Conkist.GDK.Utils
 
 
 		private NavMeshObstacle _navMeshObstacle;
+#if CONKIST_PHYSICS2D
 		private List<EdgeCollider2D> _edgeColliders2D;
 		private List<BoxCollider2D> _boxColliders2D;
 		private List<CircleCollider2D> _circleColliders2D;
+#endif
 		private List<BoxCollider> _boxColliders;
 		private List<SphereCollider> _sphereColliders;
 		private List<MeshCollider> _meshColliders;
@@ -72,17 +74,22 @@ namespace Conkist.GDK.Utils
 
 			_withColliders.Clear();
 
+#if CONKIST_PHYSICS2D
 			if (_edgeColliders2D != null) _edgeColliders2D.Clear();
 			if (_boxColliders2D != null) _boxColliders2D.Clear();
 			if (_circleColliders2D != null) _circleColliders2D.Clear();
+#endif
 			if (_boxColliders != null) _boxColliders.Clear();
 			if (_sphereColliders != null) _sphereColliders.Clear();
 			if (_meshColliders != null) _meshColliders.Clear();
 
 			_navMeshObstacle = gameObject.GetComponent<NavMeshObstacle>();
+#if CONKIST_PHYSICS2D
 			Collider2D[] colliders2d = IncludeChildColliders ? gameObject.GetComponentsInChildren<Collider2D>() : gameObject.GetComponents<Collider2D>();
+#endif
 			Collider[] colliders = IncludeChildColliders ? gameObject.GetComponentsInChildren<Collider>() : gameObject.GetComponents<Collider>();
 
+#if CONKIST_PHYSICS2D
 			for (var i = 0; i < colliders2d.Length; i++)
 			{
 				var c = colliders2d[i];
@@ -114,6 +121,7 @@ namespace Conkist.GDK.Utils
 				}
 			}
 
+#endif
 			for (var i = 0; i < colliders.Length; i++)
 			{
 				var c = colliders[i];
@@ -150,6 +158,7 @@ namespace Conkist.GDK.Utils
 
 		#region Drawers
 
+#if CONKIST_PHYSICS2D
 		private void DrawEdgeCollider2D(EdgeCollider2D coll)
 		{
 			var target = coll.transform;
@@ -202,6 +211,7 @@ namespace Conkist.GDK.Utils
 			DrawColliderGizmo(target.position + new Vector3(offset.x, offset.y, 0.0f), coll.radius * Mathf.Max(scale.x, scale.y));
 		}
 
+#endif
 		private void DrawSphereCollider(SphereCollider coll)
 		{
 			var target = coll.transform;
@@ -262,6 +272,7 @@ namespace Conkist.GDK.Utils
 			
 			if (_navMeshObstacle != null) DrawNavMeshObstacle(_navMeshObstacle);
 
+#if CONKIST_PHYSICS2D
 			if (_edgeColliders2D != null)
 			{
 				foreach (var edge in _edgeColliders2D)
@@ -289,6 +300,7 @@ namespace Conkist.GDK.Utils
 				}
 			}
 
+#endif
 			if (_boxColliders != null)
 			{
 				foreach (var box in _boxColliders)
@@ -568,12 +580,20 @@ namespace Conkist.GDK.Utils
 			{
 				if (_includeChilds.boolValue)
 				{
+#if CONKIST_PHYSICS2D
 					return _target.gameObject.GetComponentsInChildren<Collider>().Length +
 					       _target.gameObject.GetComponentsInChildren<Collider2D>().Length;
+#else
+					return _target.gameObject.GetComponentsInChildren<Collider>().Length;
+#endif
 				}
 
+#if CONKIST_PHYSICS2D
 				return _target.gameObject.GetComponents<Collider>().Length +
 				       _target.gameObject.GetComponents<Collider2D>().Length;
+#else
+				return _target.gameObject.GetComponents<Collider>().Length;
+#endif
 			}
 		}
 	}

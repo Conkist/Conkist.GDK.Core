@@ -1,3 +1,4 @@
+#if CONKIST_PHYSICS2D
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
@@ -175,3 +176,4 @@ namespace Conkist.GDK.Utils
 		#endregion
 	}
 }
+#endif

@@ -217,6 +217,7 @@ namespace Conkist.GDK.Utils
 			return components.GroupBy(h => h.transform.GetInstanceID()).Select(g => g.First()).ToArray();
 		}
 
+#if CONKIST_PHYSICS2D
 		/// <summary>
 		/// Get hits with unique owner Instance ID
 		/// </summary>
@@ -243,6 +244,7 @@ namespace Conkist.GDK.Utils
 			if (hits == null || hits.Length == 0) return null;
 			return hits.GroupBy(h => h.transform.GetInstanceID()).Select(g => g.First()).ToList();
 		}
+#endif
 
 		#endregion
 	}
