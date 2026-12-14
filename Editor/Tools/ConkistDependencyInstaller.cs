@@ -26,7 +26,6 @@ namespace Conkist.GDK.Editor
         private static readonly DependencyData[] RequiredDependencies = new[]
         {
             new DependencyData("com.cysharp.unitask", "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11"),
-            new DependencyData("jp.hadashikick.vcontainer", "jp.hadashikick.vcontainer"),
             new DependencyData("com.unity.nuget.newtonsoft-json", "com.unity.nuget.newtonsoft-json"),
             new DependencyData("com.unity.addressables", "com.unity.addressables"),
             new DependencyData("com.unity.entities", "com.unity.entities"),
@@ -38,7 +37,7 @@ namespace Conkist.GDK.Editor
 
         static ConkistDependencyInstaller()
         {
-            // Register OpenUPM programmatically first to ensure clean VContainer resolution
+            // Register OpenUPM programmatically so the optional VContainer package can be added by name
             EnsureOpenUPMRegistry();
 
             // Trigger check and sequential installation
@@ -184,10 +183,8 @@ namespace Conkist.GDK.Editor
 
             if (installedPackages == null) return;
 
-            bool hasUniTask = installedPackages.Contains("com.cysharp.unitask");
             bool hasVContainer = installedPackages.Contains("jp.hadashikick.vcontainer");
 
-            SetSymbolState("CONKIST_UNITASK", hasUniTask);
             SetSymbolState("CONKIST_VCONTAINER", hasVContainer);
         }
 

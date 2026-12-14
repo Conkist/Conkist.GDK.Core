@@ -33,7 +33,7 @@ me.conkist.gdk.core/
 - `Conkist.GDK.Utils` — extensions (`MyExtensions`, `MyCollections`, `MyString`), enums, constants
 - `Conkist.GDK.Tools` — editor-only tooling, asset preset preprocessors
 
-**Dependencies:** VContainer · UniTask · Addressables · Newtonsoft.Json
+**Dependencies:** UniTask · Addressables · Newtonsoft.Json · VContainer (optional)
 
 ---
 
@@ -163,6 +163,8 @@ executor.Undo();
 ### 5. Factory (VContainer-integrated)
 
 Centralized object creation with automatic dependency injection at runtime.
+
+> VContainer is optional. `IFactory<T>` / `IAsyncFactory<T>` are always available. The three VContainer factories live in the `Conkist.GDK.VContainer` assembly, which compiles only when the `jp.hadashikick.vcontainer` package is installed. Assembly definitions that use them must reference `Conkist.GDK.VContainer`.
 
 | Type | Use case |
 |---|---|

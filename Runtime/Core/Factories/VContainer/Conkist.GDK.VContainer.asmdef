@@ -1,0 +1,26 @@
+{
+    "name": "Conkist.GDK.VContainer",
+    "rootNamespace": "Conkist.GDK.Factories",
+    "references": [
+        "GUID:3ed031bfa9371814e8740aebda3d0878",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "CONKIST_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "CONKIST_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **VContainer is now an optional dependency.** `Conkist.GDK` no longer requires it: the assembly compiles without the package, and `ConkistDependencyInstaller` no longer installs it automatically. `package.json` no longer lists `jp.hadashikick.vcontainer`.
+- `VContainerFactory<T>`, `PrefabFactory<T>` and `AddressablePrefabFactory<T>` moved to the new `Conkist.GDK.VContainer` assembly (same `Conkist.GDK.Factories` namespace). It compiles only when VContainer is installed (`CONKIST_VCONTAINER`). Projects that use these factories from their own assembly definitions must add a reference to `Conkist.GDK.VContainer`; projects on the default `Assembly-CSharp` need no change.
+- UniTask stays a required dependency, so the `CONKIST_UNITASK` define constraint and version define were removed from the Core assemblies, and `ConkistDependencyInstaller` no longer manages that symbol. Without UniTask the Core now fails with a visible compile error instead of silently not compiling.
+- Factory tests moved to `Conkist.GDK.VContainer.Tests`, also gated on `CONKIST_VCONTAINER`.
+
 ## [1.0.0] - Unreleased
 
 First public release. Consolidates all architecture developed on top of the internal `0.1.0` prototype into a single, stable, documented foundation package.
@@ -16,7 +23,7 @@ First public release. Consolidates all architecture developed on top of the inte
 - **Singletons** — `SingletonBehaviour<T>` (scene lifecycle + cross-scene persistence) and `PureSingleton<T>` (thread-safe lazy C# singleton).
 - **Event system** — decoupled typed pub/sub via the static `EventManager`, `GameEvent` struct and `EventListener<T>` interface.
 - **Command pattern** — `ICommand` / `IAsyncCommand`, `IUndoableCommand` / `IUndoableAsyncCommand`, orchestrated by `CommandExecutor` with undo/redo stacks; guidance for keeping randomness deterministic across redo.
-- **Factory pattern (VContainer-integrated)** — `IFactory<T>` / `IAsyncFactory<T>`, `VContainerFactory<T>`, `PrefabFactory<T>` and `AddressablePrefabFactory<T>` with automatic dependency resolution.
+- **Factory pattern** — `IFactory<T>` / `IAsyncFactory<T>`, plus optional VContainer-integrated `VContainerFactory<T>`, `PrefabFactory<T>` and `AddressablePrefabFactory<T>` with automatic dependency resolution (require the `jp.hadashikick.vcontainer` package).
 - **Loading** — `LoadingManager` with async scene transitions and reference-counted / cached Addressables loading.
 - **Audio** — `AudioManager`, `AudioTrigger`, `MusicController` with `AudioMixer` integration and object pooling.
 - **Game state** — `GameStateManager` with event-driven transitions.

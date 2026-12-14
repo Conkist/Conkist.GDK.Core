@@ -9,8 +9,7 @@
         "UnityEditor.TestRunner",
         "UniTask",
         "Conkist.GDK",
-        "Conkist.GDK.Utils",
-        "VContainer"
+        "Conkist.GDK.Utils"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
