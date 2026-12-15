@@ -27,9 +27,7 @@ namespace Conkist.GDK.Editor
         {
             new DependencyData("com.cysharp.unitask", "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11"),
             new DependencyData("com.unity.nuget.newtonsoft-json", "com.unity.nuget.newtonsoft-json"),
-            new DependencyData("com.unity.addressables", "com.unity.addressables"),
-            new DependencyData("com.unity.entities", "com.unity.entities"),
-            new DependencyData("com.unity.learn.iet-framework", "com.unity.learn.iet-framework")
+            new DependencyData("com.unity.addressables", "com.unity.addressables")
         };
 
         private static Queue<DependencyData> _installQueue;

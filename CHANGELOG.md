@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - UniTask stays a required dependency, so the `CONKIST_UNITASK` define constraint and version define were removed from the Core assemblies, and `ConkistDependencyInstaller` no longer manages that symbol. Without UniTask the Core now fails with a visible compile error instead of silently not compiling.
 - Factory tests moved to `Conkist.GDK.VContainer.Tests`, also gated on `CONKIST_VCONTAINER`.
 
+### Removed
+
+- `ConkistDependencyInstaller` no longer installs `com.unity.entities` and `com.unity.learn.iet-framework`. The Core does not use either: the only Entities code (`Runtime/Utils/Undone/ECS/`) is fully commented out, and the IET framework is not referenced anywhere. Projects can remove both from their `manifest.json` without the installer adding them back.
+
 ## [1.0.0] - Unreleased
 
 First public release. Consolidates all architecture developed on top of the internal `0.1.0` prototype into a single, stable, documented foundation package.
